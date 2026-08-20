@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 900px;
+    height: 90vh;
+
+    background: white;
+
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+/* CABECERA */
+
+.header {
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 25px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.header h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.status {
+    font-size: 13px;
+    color: #555;
+}
+
+/* CHAT */
+
+.chat {
+    flex: 1;
+
+    padding: 25px;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message {
+    max-width: 70%;
+}
+
+.message .name {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 6px;
+}
+
+.bubble {
+    padding: 12px 16px;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* MENSAJE DE JARVEX */
+
+.message.jarvex {
+    align-self: flex-start;
+}
+
+.message.jarvex .bubble {
+    background: #f0f0f0;
+    color: #222;
+}
+
+/* MENSAJE DEL USUARIO */
+
+.message.user {
+    align-self: flex-end;
+    text-align: right;
+}
+
+.message.user .name {
+    text-align: right;
+}
+
+.message.user .bubble {
+    background: #222;
+    color: white;
+}
+
+/* BARRA INFERIOR */
+
+.input-area {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    border-top: 1px solid #eee;
+}
+
+.input-area input {
+    flex: 1;
+
+    height: 45px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    padding: 0 15px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.input-area input:focus {
+    border-color: #aaa;
+}
+
+.input-area button {
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #222;
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+.input-area button:hover {
+    background: #444;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    body {
+        background: white;
+    }
+
+    .app {
+        height: 100vh;
+        border: none;
+        border-radius: 0;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}

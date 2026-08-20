@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVEX</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#ececec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.app{
+    width:95%;
+    max-width:800px;
+    height:90vh;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.header{
+    padding:18px 22px;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h1{
+    font-size:22px;
+}
+
+.status{
+    font-size:14px;
+    color:#16a34a;
+}
+
+.chat{
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    background:#fafafa;
+}
+
+.message{
+    max-width:75%;
+}
+
+.message .name{
+    font-size:12px;
+    color:#666;
+    margin-bottom:5px;
+}
+
+.bubble{
+    padding:12px 15px;
+    border-radius:10px;
+    line-height:1.4;
+}
+
+.jarvex{
+    align-self:flex-start;
+}
+
+.jarvex .bubble{
+    background:#e8e8e8;
+}
+
+.user{
+    align-self:flex-end;
+    text-align:right;
+}
+
+.user .bubble{
+    background:#222;
+    color:white;
+}
+
+.input-area{
+    display:flex;
+    gap:10px;
+    padding:15px;
+    border-top:1px solid #ddd;
+    background:white;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+}
+
+button{
+    width:55px;
+    border:none;
+    border-radius:8px;
+    background:#222;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#444;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+    <div class="header">
+        <h1>JARVEX</h1>
+        <div class="status">● Online</div>
+    </div>
+
+    <div class="chat" id="chat">
+
+        <div class="message jarvex">
+            <div class="name">JARVEX</div>
+            <div class="bubble">
+                Hola. Soy JARVEX. ¿En qué puedo ayudarte?
+            </div>
+        </div>
+
+    </div>
+
+    <div class="input-area">
+        <input id="input" type="text" placeholder="Escribe un mensaje...">
+        <button onclick="enviar()">➤</button>
+    </div>
+
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+
+function agregarMensaje(nombre,texto,clase){
+    const msg=document.createElement("div");
+    msg.className="message "+clase;
+    msg.innerHTML=`
+        <div class="name">${nombre}</div>
+        <div class="bubble">${texto}</div>
+    `;
+    chat.appendChild(msg);
+    chat.scrollTop=chat.scrollHeight;
+}
+
+function enviar(){
+    const texto=input.value.trim();
+    if(texto==="") return;
+
+    agregarMensaje("Tú",texto,"user");
+    input.value="";
+
+    setTimeout(()=>{
+        agregarMensaje(
+            "JARVEX",
+            "He recibido tu mensaje. Más adelante conectarás aquí tu IA en Python.",
+            "jarvex"
+        );
+    },500);
+}
+
+input.addEventListener("keydown",function(e){
+    if(e.key==="Enter") enviar();
+});
+</script>
+
+</body>
+</html>
